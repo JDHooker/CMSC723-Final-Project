@@ -40,6 +40,29 @@ columns_to_keep = ["text", "Sentiment", "Country", "Gender"]
 merged_df = merged_df[columns_to_keep]
 merged_df.columns = merged_df.columns.str.lower()
 
+# Print data statistics
+print(f"Total rows: {len(merged_df)}")
+print(f"Total columns: {len(merged_df.columns)}")
+print("\nColumn data types:")
+print(merged_df.dtypes)
+print("\nMissing values:")
+print(merged_df.isnull().sum())
+print("\nBasic statistics:")
+print(merged_df.describe())
+
+# Drop rows with missing values
+merged_df = merged_df.dropna()
+
+# Print data statistics
+print(f"Total rows: {len(merged_df)}")
+print(f"Total columns: {len(merged_df.columns)}")
+print("\nColumn data types:")
+print(merged_df.dtypes)
+print("\nMissing values:")
+print(merged_df.isnull().sum())
+print("\nBasic statistics:")
+print(merged_df.describe())
+
 # Save result
 merged_df.to_csv(output_file, index=False)
 print(f"Joined data written to {output_file}")
