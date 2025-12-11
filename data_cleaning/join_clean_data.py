@@ -4,7 +4,7 @@ import pandas as pd
 main_file = "main_table.csv"
 gender_file = "gender_table.csv"
 location_file = "location_table.csv"
-output_file = "merged_table_cut.csv"
+output_file = "merged_table.csv"
 
 # Read source tables
 main_df = pd.read_csv(main_file)
@@ -63,6 +63,14 @@ print(merged_df.isnull().sum())
 print("\nBasic statistics:")
 print(merged_df.describe())
 
+# And then only keep the first 1000 rows
+# merged_df = merged_df.head(1000)
+
 # Save result
 merged_df.to_csv(output_file, index=False)
 print(f"Joined data written to {output_file}")
+
+# Save result as a json file as well
+json_output_file = "merged_table.jsonl"
+merged_df.to_json(json_output_file, orient="records", lines=True)
+print(f"Joined data written to {json_output_file}")
