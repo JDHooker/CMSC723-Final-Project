@@ -71,6 +71,6 @@ merged_df.to_csv(output_file, index=False)
 print(f"Joined data written to {output_file}")
 
 # Save result as a json file as well
-json_output_file = "merged_table.jsonl"
-merged_df.to_json(json_output_file, orient="records", lines=True)
+json_output_file = "merged_table.json"
+merged_df.to_json(json_output_file, orient="records")
 print(f"Joined data written to {json_output_file}")
