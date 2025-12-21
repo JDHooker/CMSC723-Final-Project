@@ -14,6 +14,22 @@ We note that most of the /data_cleaning scripts used a lot of AI to be written. 
 - data_analysis_gender.py: Script used to print statistics about the gender distribution of the authors.
 - tweetid_to_date.py: Script used to convert the tweetIDs from the data to the datetime they describe to.
 
+main.py holds all the core logic with the code for training and evaluation. This file can be run using python3 main.py after installing the required packages. 
+
+1. Data Ingestion and Splitting
+The script loads the cleaned dataset, final_merged_table_cut.json and performs a deterministic split using a fixed random seed with 78% for the trianing pool and 22% for the testing set. It validates that all required columns (text, sentiment, country, and gender) are present and drops any rows with missing values.
+
+2. Training
+Model A performs a joint extraction where all attributes are outputted in a single response string. This represents the standard multi-task learning approach where the model shares its context across all labels. Model B implements the random single-masking strategy. THe script randomly selects one target attribute and masks the loss for the other two. At inference time, the model is sampled three separate times, once for each attribute.
+
+3. Metrics and Evaluation
+The script performs evaluation on a 1,000-sample test subset:
+* Attribute-level accuracy: Calculates the exact match for sentiment, country, and gender independently
+* Macro-average accuracy: Computes the mean performance across all three tasks
+* Normalization: Ensures that case sensitivity and whitespace do not penalize correct predictions
+
+4. Outputs
+The model checkpoints and LoRA adapter weights are saved to the Tinker cloud service. The script generates error_analysis_results.csv, which maps a 200-sample test result that allows for qualitative analysis. All training runs, including cross-entropy loss and training negative log-likelihood, are logged to WandB for tracking and debugging.
 
 
 
