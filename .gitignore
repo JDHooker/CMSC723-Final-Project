@@ -1,1 +1,7 @@
 data_cleaning/*.csv
+.env
+*.pt
+*.json
+*.csv
+
+/wandb
